@@ -67,6 +67,13 @@ is expected, nothing is listening there, and it does not mean anything broke. Wi
 warning most people stop and report a failure. Ask them to copy the `code=...` value from
 the address bar, pass it to `yoto-auth-complete`, and confirm with `yoto-check-auth`.
 
+**Yoto shows "Oops!, something went wrong" after the parent logs in.** Ask them to open "See
+details for this error" and read it out. `access_denied ... not been pre-approved: offline_access`
+means the client can't get refresh tokens: set `YOTO_SCOPE` to
+`openid profile user:content:manage family:library:view` in the server's `env`, restart the
+client, and run `yoto-auth` again. Tell the parent the sign-in will now last a few hours, not
+for good, and that Yoto may enable refresh tokens for their client if asked.
+
 **`yoto-auth-complete` fails with ENOENT.** The server's config path points at a directory
 that doesn't exist (often a stale path from an older install). Fix `YOTO_CONFIG_PATH` so it
 points at persistent storage, or create the directory. A code is single-use: if the sign-in

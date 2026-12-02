@@ -27,7 +27,10 @@ const API_SERVER = "https://api.yotoplay.com";
 // callback server we ask the user to paste the "code" query param from the
 // (intentionally failing) redirect URL back to us.
 const REDIRECT_URI = "http://127.0.0.1:8787/callback";
-const SCOPE = "openid profile offline_access user:content:manage family:library:view";
+// Override with YOTO_SCOPE: a client not pre-approved for offline_access is refused
+// ("scopes that have not been pre-approved") until it is dropped.
+const SCOPE =
+  process.env.YOTO_SCOPE || "openid profile offline_access user:content:manage family:library:view";
 
 // Resolved at call time, not at startup: the server still boots without a
 // client ID so the agent can surface this message in chat instead of dying
