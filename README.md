@@ -150,6 +150,14 @@ If the container goes through an HTTPS-intercepting proxy (OneCLI), the Yoto hos
 2. The browser then fails to load `http://127.0.0.1:8787/callback?code=...&state=...` — that's expected (nothing listens there). Copy the `code` value from the address bar.
 3. Call `yoto-auth-complete` with that code. Verify with `yoto-check-auth`.
 
+**If Yoto shows "Oops!, something went wrong" after you log in**, open "See details for this
+error". `access_denied: ... scopes that have not been pre-approved: offline_access` means your
+client isn't allowed refresh tokens (new yoto.dev clients may not be). Add
+`"YOTO_SCOPE": "openid profile user:content:manage family:library:view"` to the server's `env`,
+restart the client and sign in again. Without `offline_access` there is no refresh token, so the
+sign-in lasts a few hours and `yoto-auth` has to run again after that. Yoto may enable refresh
+tokens for your client if you ask.
+
 The refresh token is saved and renewed automatically.
 
 **If `yoto-auth-complete` fails with ENOENT**, `YOTO_CONFIG_PATH` (or the default path) points
